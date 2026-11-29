@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
 import { weeklyWearCounts } from "@/lib/planning/wears";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
+import { WashBadge } from "@/components/pieces/wash-badge";
 
 export const metadata: Metadata = {
   title: "Garde-robe",
@@ -171,35 +172,14 @@ function Section({
               </Link>
 
               {/* Rappel de lavage : haut à gauche, pendant que le bouton
-                  d'associations reste à droite. Simple indicateur (pas un
-                  bouton) — le lavage se fait sur la fiche de la pièce. */}
+                  d'associations reste à droite. Clic = lavage direct, sans
+                  ouvrir la fiche. */}
               {badge && (
-                <span
-                  role="img"
-                  aria-label={badge.label}
-                  title={badge.label}
-                  className={`absolute left-2 top-2 z-10 rounded-full bg-white/90 p-1.5 shadow-sm ${
-                    badge.level === "red"
-                      ? "text-red-600"
-                      : "text-amber-600"
-                  }`}
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1.75}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                    className="h-4 w-4"
-                  >
-                    <rect x="4" y="3" width="16" height="18" rx="2" />
-                    <path d="M4 8h16" />
-                    <circle cx="12" cy="14" r="3.5" />
-                    <path d="M7 5.5h.01M10 5.5h.01" />
-                  </svg>
-                </span>
+                <WashBadge
+                  pieceId={piece.id}
+                  level={badge.level}
+                  label={badge.label}
+                />
               )}
 
               {/* Bouton associations : hors du <Link> pour que le clic

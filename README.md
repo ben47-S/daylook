@@ -39,7 +39,7 @@ Usage : une seule personne pour l'instant. La structure de données est prévue 
 Trois onglets :
 
 1. **Accueil** : tenue du lendemain (ou du jour) en vue assemblée, son statut, la carte « repassée ? » avec ses boutons, alertes de lavage.
-2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce. Une icône de lavage en haut à gauche de la carte prévient quand le seuil est proche (orange) ou atteint (rouge).
+2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce. Une icône de lavage cliquable en haut à gauche de la carte prévient quand le seuil est proche (orange) ou atteint (rouge) et lave la pièce sans ouvrir sa fiche.
 3. **Planning** : la semaine calendaire (lundi → dimanche), un jour par ligne, avec navigation entre semaines. Une icône en haut ouvre l'**historique** dans un bottomsheet.
 
 Écrans ouverts par un clic depuis ces onglets :
@@ -57,7 +57,7 @@ Trois onglets :
 - Champs : photo, titre, couleur, description de différence.
 - Compteur de ports depuis le dernier lavage, remis à zéro par le bouton « lavé ».
 - Comptage hebdomadaire des ports réels, affiché à côté : une pièce peut être portée une fois cette semaine et trois fois les suivantes avant d'atteindre son seuil de lavage. Les deux comptages sont indépendants.
-- Seuil optionnel de ports avant lavage, propre à chaque pièce ; la carte Garde-robe affiche un badge orange au dernier port avant lavage, rouge au seuil atteint.
+- Seuil optionnel de ports avant lavage, propre à chaque pièce ; la carte Garde-robe affiche un badge cliquable orange au dernier port avant lavage, rouge au seuil atteint (clic = lavage direct).
 - Une pièce supprimée est archivée pour ne pas casser l'historique.
 
 ### Associations
