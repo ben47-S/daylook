@@ -39,7 +39,7 @@ Usage : une seule personne pour l'instant. La structure de données est prévue 
 Trois onglets :
 
 1. **Accueil** : tenue du lendemain (ou du jour) en vue assemblée, son statut, la carte « repassée ? » avec ses boutons, alertes de lavage.
-2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce. Une icône de lavage cliquable en haut à gauche de la carte prévient quand le seuil est proche (orange) ou atteint (rouge) et lave la pièce sans ouvrir sa fiche.
+2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce. Une icône de lavage cliquable en haut à gauche de la carte prévient quand le seuil est proche (orange) ou atteint (rouge) et lave la pièce sans ouvrir sa fiche ; un grand indicateur centré s'affiche pendant le lavage puis disparaît.
 3. **Planning** : la semaine calendaire (lundi → dimanche), un jour par ligne, avec navigation entre semaines. Une icône en haut ouvre l'**historique** dans un bottomsheet.
 
 Écrans ouverts par un clic depuis ces onglets :

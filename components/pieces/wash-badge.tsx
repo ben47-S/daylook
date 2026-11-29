@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
 // Badge de lavage sur la carte de la garde-robe : même route que le bouton
 // « lavé » de la fiche (POST /api/pieces/:id/wash), mais sans quitter la
-// grille. Le rafraîchissement serveur fait disparaître le badge une fois le
-// compteur remis à zéro.
+// grille. Un grand indicateur centré couvre l'écran le temps de la requête
+// ET du rafraîchissement serveur, puis disparaît avec le badge.
 
 type Props = {
   pieceId: string;
@@ -19,20 +20,29 @@ type Props = {
 export function WashBadge({ pieceId, level, label }: Props) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
+  const [refreshing, startTransition] = useTransition();
   const [error, setError] = useState(false);
+  const loading = pending || refreshing;
 
   async function wash() {
     setPending(true);
     setError(false);
-    const response = await fetch(`/api/pieces/${pieceId}/wash`, {
-      method: "POST",
-    });
-    setPending(false);
-    if (!response.ok) {
+    try {
+      const response = await fetch(`/api/pieces/${pieceId}/wash`, {
+        method: "POST",
+      });
+      if (!response.ok) {
+        setError(true);
+        return;
+      }
+      // On garde l'overlay jusqu'à ce que la grille affiche le compteur
+      // remis à zéro, pour éviter un retour en arrière visible.
+      startTransition(() => router.refresh());
+    } catch {
       setError(true);
-      return;
+    } finally {
+      setPending(false);
     }
-    router.refresh();
   }
 
   return (
@@ -40,7 +50,7 @@ export function WashBadge({ pieceId, level, label }: Props) {
       <button
         type="button"
         onClick={() => void wash()}
-        disabled={pending}
+        disabled={loading}
         aria-label={`${label} — marquer comme lavé`}
         title={
           error
@@ -51,21 +61,7 @@ export function WashBadge({ pieceId, level, label }: Props) {
           level === "red" || error ? "text-red-600" : "text-amber-600"
         }`}
       >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.75}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="h-4 w-4"
-        >
-          <rect x="4" y="3" width="16" height="18" rx="2" />
-          <path d="M4 8h16" />
-          <circle cx="12" cy="14" r="3.5" />
-          <path d="M7 5.5h.01M10 5.5h.01" />
-        </svg>
+        <WashingMachineIcon className="h-4 w-4" />
       </button>
 
       {error && (
@@ -76,6 +72,48 @@ export function WashBadge({ pieceId, level, label }: Props) {
           Échec
         </span>
       )}
+
+      {loading &&
+        createPortal(
+          <div
+            role="status"
+            aria-live="polite"
+            aria-label="Lavage en cours"
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50"
+          >
+            <div className="flex flex-col items-center gap-4 rounded-2xl bg-white px-8 py-7 shadow-xl">
+              <div className="relative flex h-20 w-20 items-center justify-center">
+                <span className="absolute inset-0 animate-spin rounded-full border-4 border-amber-200 border-t-amber-600" />
+                <WashingMachineIcon className="h-10 w-10 text-amber-600" />
+              </div>
+              <p className="text-sm font-medium text-zinc-700">
+                Lavage en cours…
+              </p>
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
+  );
+}
+
+/** Icône machine à laver, partagée entre le badge et l'indicateur géant. */
+function WashingMachineIcon({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M4 8h16" />
+      <circle cx="12" cy="14" r="3.5" />
+      <path d="M7 5.5h.01M10 5.5h.01" />
+    </svg>
   );
 }
