@@ -14,9 +14,10 @@ export const metadata: Metadata = {
 };
 
 // Onglet 2 — grille des hauts et des pantalons (photo, titre, couleur,
-// compteur depuis le lavage + ports cette semaine) + bouton « + ». Le
-// contenu connecté stream derrière un <Suspense> (règle cacheComponents),
-// comme sur l'accueil.
+// compteur depuis le lavage + ports cette semaine) + bouton « + ». Un badge
+// de lavage apparaît en haut à gauche quand le seuil est proche ou atteint,
+// en symétrie du bouton d'associations en haut à droite. Le contenu connecté
+// stream derrière un <Suspense> (règle cacheComponents), comme sur l'accueil.
 
 export default function GardeRobePage() {
   return (
@@ -120,59 +121,122 @@ function Section({
         {titre}
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-        {pieces.map((piece) => (
-          <li key={piece.id} className="relative">
-            <Link
-              href={`/garde-robe/${piece.id}`}
-              className="block overflow-hidden rounded-xl border border-zinc-200 bg-white transition hover:border-zinc-400"
-            >
-              <div className="aspect-square bg-zinc-100">
-                {piece.photoPath ? (
-                  <Image
-                    src={`/api/photos/${piece.id}`}
-                    alt={piece.title}
-                    unoptimized
-                    width={400}
-                    height={400}
-                    className="h-full w-full object-cover"
+        {pieces.map((piece) => {
+          const badge = washBadge(piece);
+
+          return (
+            <li key={piece.id} className="relative">
+              <Link
+                href={`/garde-robe/${piece.id}`}
+                className="block overflow-hidden rounded-xl border border-zinc-200 bg-white transition hover:border-zinc-400"
+              >
+                <div className="aspect-square bg-zinc-100">
+                  {piece.photoPath ? (
+                    <Image
+                      src={`/api/photos/${piece.id}`}
+                      alt={piece.title}
+                      unoptimized
+                      width={400}
+                      height={400}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                        className="h-10 w-10 text-zinc-300"
+                        aria-hidden="true"
+                      >
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 15 4.5-4.5 3 3L15 9l6 6" />
+                        <circle cx="8.5" cy="9.5" r="1.25" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col gap-0.5 p-2.5">
+                  <p className="truncate text-sm font-medium">{piece.title}</p>
+                  <p className="truncate text-xs text-zinc-500">
+                    {piece.color}
+                  </p>
+                  <Compteurs
+                    wears={piece.wearsSinceWash}
+                    threshold={piece.washThreshold}
+                    weekly={weeklyCounts.get(piece.id) ?? 0}
                   />
-                ) : (
-                  <div className="flex h-full items-center justify-center">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={1.5}
-                      className="h-10 w-10 text-zinc-300"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="m3 15 4.5-4.5 3 3L15 9l6 6" />
-                      <circle cx="8.5" cy="9.5" r="1.25" />
-                    </svg>
-                  </div>
-                )}
+                </div>
+              </Link>
+
+              {/* Rappel de lavage : haut à gauche, pendant que le bouton
+                  d'associations reste à droite. Simple indicateur (pas un
+                  bouton) — le lavage se fait sur la fiche de la pièce. */}
+              {badge && (
+                <span
+                  role="img"
+                  aria-label={badge.label}
+                  title={badge.label}
+                  className={`absolute left-2 top-2 z-10 rounded-full bg-white/90 p-1.5 shadow-sm ${
+                    badge.level === "red"
+                      ? "text-red-600"
+                      : "text-amber-600"
+                  }`}
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.75}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                  >
+                    <rect x="4" y="3" width="16" height="18" rx="2" />
+                    <path d="M4 8h16" />
+                    <circle cx="12" cy="14" r="3.5" />
+                    <path d="M7 5.5h.01M10 5.5h.01" />
+                  </svg>
+                </span>
+              )}
+
+              {/* Bouton associations : hors du <Link> pour que le clic
+                  ouvre le bottomsheet au lieu de naviguer. */}
+              <div className="absolute right-2 top-2">
+                <AssociationsSheet piece={piece} variant="icon" />
               </div>
-              <div className="flex flex-col gap-0.5 p-2.5">
-                <p className="truncate text-sm font-medium">{piece.title}</p>
-                <p className="truncate text-xs text-zinc-500">{piece.color}</p>
-                <Compteurs
-                  wears={piece.wearsSinceWash}
-                  threshold={piece.washThreshold}
-                  weekly={weeklyCounts.get(piece.id) ?? 0}
-                />
-              </div>
-            </Link>
-            {/* Bouton associations : hors du <Link> pour que le clic
-                ouvre le bottomsheet au lieu de naviguer. */}
-            <div className="absolute right-2 top-2">
-              <AssociationsSheet piece={piece} variant="icon" />
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
+}
+
+/** Badge de lavage d'une carte : orange au dernier port, rouge au seuil. */
+function washBadge(piece: {
+  title: string;
+  wearsSinceWash: number;
+  washThreshold: number | null;
+}): { level: "orange" | "red"; label: string } | null {
+  if (piece.washThreshold === null) return null;
+
+  const count = `${piece.wearsSinceWash}/${piece.washThreshold} ports`;
+  if (piece.wearsSinceWash >= piece.washThreshold) {
+    return {
+      level: "red",
+      label: `${piece.title} : à laver (seuil atteint, ${count})`,
+    };
+  }
+  if (piece.wearsSinceWash === piece.washThreshold - 1) {
+    return {
+      level: "orange",
+      label: `${piece.title} : dernier port avant lavage (${count})`,
+    };
+  }
+  return null;
 }
 
 function Compteurs({
