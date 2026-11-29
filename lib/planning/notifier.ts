@@ -50,7 +50,7 @@ export async function sendDueNotifications(userId: string): Promise<number> {
     if (snoozePending || (!snoozeDue && !hourDue)) continue;
 
     const delivered = await sendPushToUser(userId, {
-      title: "Tenues",
+      title: "daylook",
       body: QUESTION_BODY,
       url: "/",
       tag: `prompt-${tomorrowKey}`,

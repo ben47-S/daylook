@@ -126,7 +126,7 @@ async function Accueil() {
     <div className="flex flex-col gap-6">
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold">Tenues</h1>
+          <h1 className="text-2xl font-semibold">daylook</h1>
           <p className="truncate text-sm text-zinc-500">
             Bonjour {account.email}
           </p>

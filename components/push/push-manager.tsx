@@ -118,7 +118,7 @@ export function PushManager() {
       {status === "denied" ? (
         <p className="min-w-0 flex-1 text-zinc-600">
           Notifications désactivées — réactive-les dans Réglages › Notifications
-          › Tenues.
+          › daylook.
         </p>
       ) : (
         <>

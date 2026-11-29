@@ -1,6 +1,6 @@
 {
-  "name": "Tenues",
-  "short_name": "Tenues",
+  "name": "daylook",
+  "short_name": "daylook",
   "description": "Planificateur de tenues : pièces, associations, planning et suivi des ports.",
   "start_url": "/",
   "scope": "/",

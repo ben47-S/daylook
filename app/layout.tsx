@@ -3,8 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Tenues",
-    template: "%s — Tenues",
+    default: "daylook",
+    template: "%s — daylook",
   },
   description:
     "Gestion des tenues de travail : pièces, associations, planning et suivi des ports.",

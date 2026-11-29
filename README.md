@@ -1,4 +1,4 @@
-# Tenues
+# daylook
 
 Application personnelle de gestion des tenues de travail : on enregistre ses hauts et ses pantalons, on indique lesquels vont ensemble, puis on planifie ses tenues jour par jour avec un suivi du nombre de ports avant lavage.
 
