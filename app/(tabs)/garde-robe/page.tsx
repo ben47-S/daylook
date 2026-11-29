@@ -8,17 +8,22 @@ import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
 import { weeklyWearCounts } from "@/lib/planning/wears";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
-import { WashBadge } from "@/components/pieces/wash-badge";
+import {
+  WashCardButton,
+  type WashLevel,
+} from "@/components/pieces/wash-badge";
 
 export const metadata: Metadata = {
   title: "Garde-robe",
 };
 
 // Onglet 2 — grille des hauts et des pantalons (photo, titre, couleur,
-// compteur depuis le lavage + ports cette semaine) + bouton « + ». Un badge
-// de lavage apparaît en haut à gauche quand le seuil est proche ou atteint,
-// en symétrie du bouton d'associations en haut à droite. Le contenu connecté
-// stream derrière un <Suspense> (règle cacheComponents), comme sur l'accueil.
+// compteur depuis le lavage + ports cette semaine) + bouton « + ». Le bouton
+// de lavage reste toujours présent en haut à gauche (gris comme celui des
+// associations), il passe orange au dernier port puis rouge au seuil. Son
+// animation de chargement est limitée à la carte en cours de lavage. Le
+// contenu connecté stream derrière un <Suspense> (règle cacheComponents),
+// comme sur l'accueil.
 
 export default function GardeRobePage() {
   return (
@@ -123,7 +128,7 @@ function Section({
       </h2>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
         {pieces.map((piece) => {
-          const badge = washBadge(piece);
+          const wash = washState(piece);
 
           return (
             <li key={piece.id} className="relative">
@@ -171,16 +176,13 @@ function Section({
                 </div>
               </Link>
 
-              {/* Rappel de lavage : haut à gauche, pendant que le bouton
-                  d'associations reste à droite. Clic = lavage direct, sans
-                  ouvrir la fiche. */}
-              {badge && (
-                <WashBadge
-                  pieceId={piece.id}
-                  level={badge.level}
-                  label={badge.label}
-                />
-              )}
+              {/* Lavage direct, toujours disponible en haut à gauche ;
+                  le bouton d'associations reste à droite. */}
+              <WashCardButton
+                pieceId={piece.id}
+                level={wash.level}
+                label={wash.label}
+              />
 
               {/* Bouton associations : hors du <Link> pour que le clic
                   ouvre le bottomsheet au lieu de naviguer. */}
@@ -195,28 +197,36 @@ function Section({
   );
 }
 
-/** Badge de lavage d'une carte : orange au dernier port, rouge au seuil. */
-function washBadge(piece: {
+/** État du bouton de lavage : gris par défaut, orange puis rouge au seuil. */
+function washState(piece: {
   title: string;
   wearsSinceWash: number;
   washThreshold: number | null;
-}): { level: "orange" | "red"; label: string } | null {
-  if (piece.washThreshold === null) return null;
+}): { level: WashLevel; label: string } {
+  const count =
+    piece.washThreshold === null
+      ? `${piece.wearsSinceWash} ports`
+      : `${piece.wearsSinceWash}/${piece.washThreshold} ports`;
 
-  const count = `${piece.wearsSinceWash}/${piece.washThreshold} ports`;
-  if (piece.wearsSinceWash >= piece.washThreshold) {
+  if (
+    piece.washThreshold !== null &&
+    piece.wearsSinceWash >= piece.washThreshold
+  ) {
     return {
       level: "red",
       label: `${piece.title} : à laver (seuil atteint, ${count})`,
     };
   }
-  if (piece.wearsSinceWash === piece.washThreshold - 1) {
+  if (
+    piece.washThreshold !== null &&
+    piece.wearsSinceWash === piece.washThreshold - 1
+  ) {
     return {
       level: "orange",
       label: `${piece.title} : dernier port avant lavage (${count})`,
     };
   }
-  return null;
+  return { level: "neutral", label: `${piece.title} : laver (${count})` };
 }
 
 function Compteurs({

@@ -1,23 +1,24 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 
-// Badge de lavage sur la carte de la garde-robe : même route que le bouton
-// « lavé » de la fiche (POST /api/pieces/:id/wash), mais sans quitter la
-// grille. Un grand indicateur centré couvre l'écran le temps de la requête
-// ET du rafraîchissement serveur, puis disparaît avec le badge.
+// Bouton de lavage sur la carte de la garde-robe : toujours présent, en
+// symétrie du bouton d'associations. Gris par défaut (même couleur que lui),
+// orange au dernier port avant lavage, rouge au seuil atteint. Même route
+// que le bouton « lavé » de la fiche, sans navigation. L'animation de
+// chargement reste confinée à la carte en cours de lavage.
+
+export type WashLevel = "neutral" | "orange" | "red";
 
 type Props = {
   pieceId: string;
-  /** Seuil proche (orange) ou atteint (rouge). */
-  level: "orange" | "red";
+  level: WashLevel;
   /** Libellé de l'état, utilisé pour l'accessibilité et l'infobulle. */
   label: string;
 };
 
-export function WashBadge({ pieceId, level, label }: Props) {
+export function WashCardButton({ pieceId, level, label }: Props) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [refreshing, startTransition] = useTransition();
@@ -35,7 +36,7 @@ export function WashBadge({ pieceId, level, label }: Props) {
         setError(true);
         return;
       }
-      // On garde l'overlay jusqu'à ce que la grille affiche le compteur
+      // On garde l'animation jusqu'à ce que la grille affiche le compteur
       // remis à zéro, pour éviter un retour en arrière visible.
       startTransition(() => router.refresh());
     } catch {
@@ -45,21 +46,26 @@ export function WashBadge({ pieceId, level, label }: Props) {
     }
   }
 
+  const tone =
+    error || level === "red"
+      ? "text-red-600"
+      : level === "orange"
+        ? "text-amber-600"
+        : "text-zinc-700";
+
   return (
     <>
       <button
         type="button"
         onClick={() => void wash()}
         disabled={loading}
-        aria-label={`${label} — marquer comme lavé`}
+        aria-label={`${label} — laver`}
         title={
           error
             ? "Impossible d'enregistrer le lavage."
             : `${label} — cliquer pour laver`
         }
-        className={`absolute left-2 top-2 z-10 rounded-full bg-white/90 p-1.5 shadow-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400 disabled:opacity-60 ${
-          level === "red" || error ? "text-red-600" : "text-amber-600"
-        }`}
+        className={`absolute left-2 top-2 z-10 rounded-full bg-white/90 p-1.5 shadow-sm transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-400 disabled:opacity-60 ${tone}`}
       >
         <WashingMachineIcon className="h-4 w-4" />
       </button>
@@ -73,31 +79,26 @@ export function WashBadge({ pieceId, level, label }: Props) {
         </span>
       )}
 
-      {loading &&
-        createPortal(
-          <div
-            role="status"
-            aria-live="polite"
-            aria-label="Lavage en cours"
-            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50"
-          >
-            <div className="flex flex-col items-center gap-4 rounded-2xl bg-white px-8 py-7 shadow-xl">
-              <div className="relative flex h-20 w-20 items-center justify-center">
-                <span className="absolute inset-0 animate-spin rounded-full border-4 border-amber-200 border-t-amber-600" />
-                <WashingMachineIcon className="h-10 w-10 text-amber-600" />
-              </div>
-              <p className="text-sm font-medium text-zinc-700">
-                Lavage en cours…
-              </p>
-            </div>
-          </div>,
-          document.body,
-        )}
+      {/* Chargement local à la carte, jamais plein écran. */}
+      {loading && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-label="Lavage en cours"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 rounded-xl bg-white/85 backdrop-blur-sm"
+        >
+          <div className="relative flex h-16 w-16 items-center justify-center">
+            <span className="absolute inset-0 animate-spin rounded-full border-4 border-amber-200 border-t-amber-600" />
+            <WashingMachineIcon className="h-8 w-8 text-amber-600" />
+          </div>
+          <p className="text-xs font-medium text-zinc-700">Lavage…</p>
+        </div>
+      )}
     </>
   );
 }
 
-/** Icône machine à laver, partagée entre le badge et l'indicateur géant. */
+/** Icône machine à laver, partagée entre le bouton et l'animation. */
 function WashingMachineIcon({ className }: { className: string }) {
   return (
     <svg
