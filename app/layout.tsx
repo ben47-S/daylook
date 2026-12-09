@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: {
-    default: "daylook",
-    template: "%s — daylook",
+  title: "daylook",
+  applicationName: "daylook",
+  appleWebApp: {
+    title: "daylook",
   },
   description:
     "Gestion des tenues de travail : pièces, associations, planning et suivi des ports.",

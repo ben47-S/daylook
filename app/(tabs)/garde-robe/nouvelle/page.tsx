@@ -1,12 +1,7 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import type { Metadata } from "next";
 import { PieceForm } from "@/components/pieces/piece-form";
 import { requireUser } from "@/lib/auth/dal";
-
-export const metadata: Metadata = {
-  title: "Ajouter une pièce",
-};
 
 // Ajout d'une pièce : formulaire seul. La session est vérifiée (et une
 // session fantôme invalidée) derrière un <Suspense> + connection()

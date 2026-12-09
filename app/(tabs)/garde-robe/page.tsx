@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
-import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
@@ -14,10 +13,6 @@ import {
   WashCardButton,
   type WashLevel,
 } from "@/components/pieces/wash-badge";
-
-export const metadata: Metadata = {
-  title: "Garde-robe",
-};
 
 // Onglet 2 — grille des hauts et des pantalons (photo, titre, couleur,
 // compteur depuis le lavage + ports cette semaine) + bouton « + ». Le bouton

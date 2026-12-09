@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
@@ -10,10 +9,6 @@ import { PieceForm } from "@/components/pieces/piece-form";
 import { WashButton } from "@/components/pieces/wash-button";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
 import { TenueAssemblee } from "@/components/outfits/tenue-assemblee";
-
-export const metadata: Metadata = {
-  title: "Modifier la pièce",
-};
 
 // Fiche d'une pièce : état (compteur de ports, seuil, bouton « lavé »),
 // formulaire, pièces compatibles (bottomsheet d'associations) et

@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import type { Metadata } from "next";
 import prisma from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/dal";
 import {
@@ -20,10 +19,6 @@ import {
 } from "@/lib/planning/warnings";
 import { WeekView, type DayPlan } from "@/components/planning/week-view";
 import { HistorySheet } from "@/components/planning/history-sheet";
-
-export const metadata: Metadata = {
-  title: "Planning",
-};
 
 // Onglet 3 — une semaine calendaire lundi → dimanche par page, un jour par
 // ligne, statut de chaque tenue et alertes colorées. Navigation ‹ › vers les
