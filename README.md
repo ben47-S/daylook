@@ -39,7 +39,7 @@ Usage : une seule personne pour l'instant. La structure de données est prévue 
 Trois onglets :
 
 1. **Accueil** : tenue du lendemain (ou du jour) en vue assemblée, son statut, la carte « repassée ? » avec ses boutons, alertes de lavage.
-2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce et une icône pour voir/révoquer toutes les associations. Un bouton de lavage reste toujours présent en haut à gauche de la carte : gris comme le bouton d'associations par défaut, orange au dernier port avant lavage, rouge au seuil atteint. Le clic lave la pièce sans ouvrir sa fiche et l'animation de chargement reste limitée à cette carte.
+2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce, une icône « Retouches » pour noter les modifications à faire sur les vêtements et une icône pour voir/révoquer toutes les associations. Un bouton de lavage reste toujours présent en haut à gauche de la carte : gris comme le bouton d'associations par défaut, orange au dernier port avant lavage, rouge au seuil atteint. Le clic lave la pièce sans ouvrir sa fiche et l'animation de chargement reste limitée à cette carte.
 3. **Planning** : la semaine calendaire (lundi → dimanche), un jour par ligne, avec navigation entre semaines. Une icône en haut ouvre l'**historique** dans un bottomsheet.
 
 Écrans ouverts par un clic depuis ces onglets :
@@ -65,6 +65,11 @@ Trois onglets :
 - Un haut peut aller avec plusieurs pantalons et inversement.
 - Depuis la fiche d'une pièce, on coche toutes les pièces compatibles : chaque coche crée une association.
 - Depuis la garde-robe, un bouton « Associations » liste toutes les combinaisons et permet d'en révoquer une.
+
+### Retouches
+- Depuis la garde-robe, un bouton « Retouches » ouvre un bottomsheet avec un sélecteur **À faire / Historique**.
+- Une retouche a un texte obligatoire et peut être liée à une pièce (optionnel).
+- Une retouche marquée faite passe dans l'historique avec sa date et ne peut plus être remise à faire.
 
 ### Planning et propositions
 - Planning par date sur une semaine calendaire lundi → dimanche (navigation ‹ ›), une tenue par jour.
@@ -121,6 +126,7 @@ model User {
   plannedOutfits    PlannedOutfit[]
   wearLogs          WearLog[]
   pushSubscriptions PushSubscription[]
+  alterations       Alteration[]
 }
 
 model Piece {
@@ -139,11 +145,12 @@ model Piece {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  asTop     Association[] @relation("AssociationTop")
-  asBottom  Association[] @relation("AssociationBottom")
-  wornAsTop WearLog[]     @relation("WearTop")
-  wornAsBottom WearLog[]  @relation("WearBottom")
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  asTop        Association[] @relation("AssociationTop")
+  asBottom     Association[] @relation("AssociationBottom")
+  wornAsTop    WearLog[]     @relation("WearTop")
+  wornAsBottom WearLog[]     @relation("WearBottom")
+  alterations  Alteration[]
 
   @@index([userId, type])
 }
@@ -208,6 +215,21 @@ model PushSubscription {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
+model Alteration {
+  id        String    @id @default(cuid())
+  userId    String
+  pieceId   String?
+  text      String
+  done      Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  doneAt    DateTime?
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  piece Piece? @relation(fields: [pieceId], references: [id], onDelete: SetNull)
+
+  @@index([userId, done])
+}
 ```
 
 Toutes les données sont rattachées à un `userId` dès le départ pour permettre le multi-utilisateur plus tard.
@@ -218,6 +240,7 @@ Toutes les données sont rattachées à un `userId` dès le départ pour permett
 - `GET/POST /api/pieces`, `GET/PATCH/DELETE /api/pieces/:id`, `POST /api/pieces/:id/wash`
 - `POST /api/pieces/:id/photo`, `GET /api/photos/:id`
 - `GET/POST/DELETE /api/associations`
+- `GET/POST /api/alterations`, `PATCH /api/alterations/:id`
 - `GET /api/planning?from=&to=`, `PUT /api/planning/:date`
 - `GET /api/planning/:date/suggestions`
 - `POST /api/planning/:date/answer` (oui, non avec motif, plus tard 5 ou 30 min)

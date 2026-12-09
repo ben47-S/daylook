@@ -7,6 +7,7 @@ import prisma from "@/lib/prisma";
 import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
 import { weeklyWearCounts } from "@/lib/planning/wears";
+import { AlterationsSheet } from "@/components/alterations/alterations-sheet";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
 import { AllAssociationsSheet } from "@/components/associations/all-associations-sheet";
 import {
@@ -32,6 +33,7 @@ export default function GardeRobePage() {
       <header className="mb-4 flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">Garde-robe</h1>
         <div className="flex items-center gap-2">
+          <AlterationsSheet />
           <AllAssociationsSheet />
           <Link
             href="/garde-robe/nouvelle"

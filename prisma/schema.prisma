@@ -30,6 +30,7 @@ model User {
   plannedOutfits    PlannedOutfit[]
   wearLogs          WearLog[]
   pushSubscriptions PushSubscription[]
+  alterations       Alteration[]
 }
 
 model Piece {
@@ -53,6 +54,7 @@ model Piece {
   asBottom     Association[] @relation("AssociationBottom")
   wornAsTop    WearLog[]     @relation("WearTop")
   wornAsBottom WearLog[]     @relation("WearBottom")
+  alterations  Alteration[]
 
   @@index([userId, type])
 }
@@ -119,4 +121,19 @@ model PushSubscription {
   createdAt DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Alteration {
+  id        String    @id @default(cuid())
+  userId    String
+  pieceId   String?
+  text      String
+  done      Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  doneAt    DateTime?
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  piece Piece? @relation(fields: [pieceId], references: [id], onDelete: SetNull)
+
+  @@index([userId, done])
 }
