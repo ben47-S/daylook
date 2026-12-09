@@ -39,7 +39,7 @@ Usage : une seule personne pour l'instant. La structure de données est prévue 
 Trois onglets :
 
 1. **Accueil** : tenue du lendemain (ou du jour) en vue assemblée, son statut, la carte « repassée ? » avec ses boutons, alertes de lavage.
-2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce. Un bouton de lavage reste toujours présent en haut à gauche de la carte : gris comme le bouton d'associations par défaut, orange au dernier port avant lavage, rouge au seuil atteint. Le clic lave la pièce sans ouvrir sa fiche et l'animation de chargement reste limitée à cette carte.
+2. **Garde-robe** : grille des hauts et des pantalons (photo, titre, couleur, compteur de ports), bouton « + » pour ajouter une pièce et une icône pour voir/révoquer toutes les associations. Un bouton de lavage reste toujours présent en haut à gauche de la carte : gris comme le bouton d'associations par défaut, orange au dernier port avant lavage, rouge au seuil atteint. Le clic lave la pièce sans ouvrir sa fiche et l'animation de chargement reste limitée à cette carte.
 3. **Planning** : la semaine calendaire (lundi → dimanche), un jour par ligne, avec navigation entre semaines. Une icône en haut ouvre l'**historique** dans un bottomsheet.
 
 Écrans ouverts par un clic depuis ces onglets :
@@ -64,6 +64,7 @@ Trois onglets :
 - Une association relie un haut et un pantalon. Une même paire n'existe qu'une fois.
 - Un haut peut aller avec plusieurs pantalons et inversement.
 - Depuis la fiche d'une pièce, on coche toutes les pièces compatibles : chaque coche crée une association.
+- Depuis la garde-robe, un bouton « Associations » liste toutes les combinaisons et permet d'en révoquer une.
 
 ### Planning et propositions
 - Planning par date sur une semaine calendaire lundi → dimanche (navigation ‹ ›), une tenue par jour.

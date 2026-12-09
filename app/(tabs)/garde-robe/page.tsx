@@ -8,6 +8,7 @@ import { requireUser } from "@/lib/auth/dal";
 import { dateKeyInZone, weekKeysFor } from "@/lib/planning/dates";
 import { weeklyWearCounts } from "@/lib/planning/wears";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
+import { AllAssociationsSheet } from "@/components/associations/all-associations-sheet";
 import {
   WashCardButton,
   type WashLevel,
@@ -30,12 +31,15 @@ export default function GardeRobePage() {
     <main className="flex flex-1 flex-col p-4">
       <header className="mb-4 flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">Garde-robe</h1>
-        <Link
-          href="/garde-robe/nouvelle"
-          className="rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-zinc-700"
-        >
-          + Ajouter
-        </Link>
+        <div className="flex items-center gap-2">
+          <AllAssociationsSheet />
+          <Link
+            href="/garde-robe/nouvelle"
+            className="rounded-lg bg-zinc-900 px-3 py-2 text-sm font-medium text-white transition hover:bg-zinc-700"
+          >
+            + Ajouter
+          </Link>
+        </div>
       </header>
 
       <Suspense
