@@ -13,6 +13,7 @@ import {
   WashCardButton,
   type WashLevel,
 } from "@/components/pieces/wash-badge";
+import { PageLoader } from "@/components/ui/page-loader";
 
 // Onglet 2 — grille des hauts et des pantalons (photo, titre, couleur,
 // compteur depuis le lavage + ports cette semaine) + bouton « + ». Le bouton
@@ -24,7 +25,7 @@ import {
 
 export default function GardeRobePage() {
   return (
-    <main className="flex flex-1 flex-col p-4">
+    <main className="flex flex-1 flex-col px-3 py-4 sm:px-4">
       <header className="mb-4 flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">Garde-robe</h1>
         <div className="flex items-center gap-2">
@@ -39,9 +40,7 @@ export default function GardeRobePage() {
         </div>
       </header>
 
-      <Suspense
-        fallback={<p className="text-sm text-zinc-500">Chargement des pièces…</p>}
-      >
+      <Suspense fallback={<PageLoader />}>
         <GrillePieces />
       </Suspense>
     </main>

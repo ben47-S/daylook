@@ -2,7 +2,7 @@ import { RegisterForm } from "@/components/auth/register-form";
 
 export default function InscriptionPage() {
   return (
-    <main className="flex flex-1 items-center justify-center p-4 sm:p-8">
+    <main className="flex flex-1 items-center justify-center px-3 py-4 sm:p-8">
       <div className="w-full max-w-sm">
         <div className="mb-8 text-center">
           <h1 className="text-2xl font-semibold">daylook</h1>

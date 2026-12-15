@@ -7,6 +7,7 @@ import { LogoutButton } from "@/components/auth/logout-button";
 import { TenueAssemblee } from "@/components/outfits/tenue-assemblee";
 import { StatusBadge } from "@/components/planning/status-badge";
 import { AnswerCard } from "@/components/planning/answer-card";
+import { PageLoader } from "@/components/ui/page-loader";
 import {
   addDays,
   dateFromKey,
@@ -45,10 +46,8 @@ type DayOutfit = {
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col gap-6 p-4 sm:p-8">
-      <Suspense
-        fallback={<p className="text-zinc-500">Chargement du compte…</p>}
-      >
+    <main className="flex flex-1 flex-col gap-6 px-3 py-4 sm:px-6 sm:py-8">
+      <Suspense fallback={<PageLoader />}>
         <Accueil />
       </Suspense>
     </main>

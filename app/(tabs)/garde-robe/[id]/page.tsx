@@ -9,6 +9,7 @@ import { PieceForm } from "@/components/pieces/piece-form";
 import { WashButton } from "@/components/pieces/wash-button";
 import { AssociationsSheet } from "@/components/associations/associations-sheet";
 import { TenueAssemblee } from "@/components/outfits/tenue-assemblee";
+import { PageLoader } from "@/components/ui/page-loader";
 
 // Fiche d'une pièce : état (compteur de ports, seuil, bouton « lavé »),
 // formulaire, pièces compatibles (bottomsheet d'associations) et
@@ -22,10 +23,8 @@ export default function EditionPiecePage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <main className="flex flex-1 flex-col p-4">
-      <Suspense
-        fallback={<p className="text-sm text-zinc-500">Chargement…</p>}
-      >
+    <main className="flex flex-1 flex-col px-3 py-4 sm:px-4">
+      <Suspense fallback={<PageLoader />}>
         <EditionPiece params={params} />
       </Suspense>
     </main>

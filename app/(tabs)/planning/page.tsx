@@ -19,6 +19,7 @@ import {
 } from "@/lib/planning/warnings";
 import { WeekView, type DayPlan } from "@/components/planning/week-view";
 import { HistorySheet } from "@/components/planning/history-sheet";
+import { PageLoader } from "@/components/ui/page-loader";
 
 // Onglet 3 — une semaine calendaire lundi → dimanche par page, un jour par
 // ligne, statut de chaque tenue et alertes colorées. Navigation ‹ › vers les
@@ -35,7 +36,7 @@ export default function PlanningPage({
   searchParams: PlanningSearchParams;
 }) {
   return (
-    <main className="flex flex-1 flex-col p-4">
+    <main className="flex flex-1 flex-col px-3 py-4 sm:px-4">
       <header className="mb-4 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-xl font-semibold">Planning</h1>
@@ -46,9 +47,7 @@ export default function PlanningPage({
         <HistorySheet />
       </header>
 
-      <Suspense
-        fallback={<p className="text-sm text-zinc-500">Chargement du planning…</p>}
-      >
+      <Suspense fallback={<PageLoader />}>
         <Semaine searchParams={searchParams} />
       </Suspense>
     </main>

@@ -20,7 +20,7 @@ import { PendingPromptAlert } from "@/components/push/pending-prompt-alert";
 export default function TabsLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col pb-24">
-      <div className="mx-auto flex w-full max-w-none flex-1 flex-col px-4 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
+      <div className="mx-auto flex w-full max-w-none flex-1 flex-col px-3 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
         <PushManager />
         <PendingPromptAlert />
         {children}
@@ -38,7 +38,7 @@ function BottomNavSkeleton() {
       aria-hidden="true"
       className="fixed inset-x-0 bottom-0 z-10 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)]"
     >
-      <ul className="mx-auto grid w-full max-w-none grid-cols-3 px-4 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
+      <ul className="mx-auto grid w-full max-w-none grid-cols-3 px-3 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
         {[0, 1, 2].map((index) => (
           <li
             key={index}

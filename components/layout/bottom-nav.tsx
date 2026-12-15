@@ -75,7 +75,7 @@ export function BottomNav() {
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-10 border-t border-zinc-200 bg-white pb-[env(safe-area-inset-bottom)]">
-      <ul className="mx-auto grid w-full max-w-none grid-cols-3 px-4 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
+      <ul className="mx-auto grid w-full max-w-none grid-cols-3 px-3 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
         {TABS.map(({ href, label, Icon }) => {
           const active = pathname === href;
           return (
