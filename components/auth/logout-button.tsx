@@ -19,7 +19,7 @@ export function LogoutButton() {
       onClick={handleLogout}
       className="rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 sm:px-4 sm:py-2 sm:text-sm"
     >
-      Se déconnecter
+      Déconnexion
     </button>
   );
 }
