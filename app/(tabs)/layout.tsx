@@ -21,7 +21,7 @@ import { PullToRefresh } from "@/components/ui/pull-to-refresh";
 export default function TabsLayout({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col pb-24">
-      <div className="mx-auto flex w-full max-w-none flex-1 flex-col px-3 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
+      <div className="mx-auto flex w-full max-w-none flex-1 flex-col px-2 sm:px-4 lg:max-w-5xl xl:max-w-7xl">
         <PushManager />
         <PendingPromptAlert />
         <PullToRefresh>{children}</PullToRefresh>
