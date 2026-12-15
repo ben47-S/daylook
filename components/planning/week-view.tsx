@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import Link from "next/link";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { PlanStatus } from "@/lib/prisma";
 import { addDays } from "@/lib/planning/dates";
@@ -59,6 +58,13 @@ export function WeekView({
   const [loading, setLoading] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [weekPending, startWeekTransition] = useTransition();
+
+  function goToWeek(nextWeekKey: string) {
+    startWeekTransition(() => {
+      router.push(`/planning?week=${nextWeekKey}`);
+    });
+  }
 
   async function toggleSuggestions(dateKey: string) {
     if (openKey === dateKey) {
@@ -123,23 +129,36 @@ export function WeekView({
     <div className="mx-auto flex w-full max-w-none flex-col gap-3 lg:max-w-4xl">
       {/* Navigation semaine calendaire : ‹ › décalent de 7 jours. */}
       <div className="flex items-center justify-between gap-2">
-        <Link
-          href={`/planning?week=${addDays(weekKey, -7)}`}
+        <button
+          type="button"
+          onClick={() => goToWeek(addDays(weekKey, -7))}
           aria-label="Semaine précédente"
-          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-lg leading-none text-zinc-700 transition hover:bg-zinc-100"
+          disabled={weekPending}
+          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-lg leading-none text-zinc-700 transition hover:bg-zinc-100 disabled:opacity-60"
         >
           ‹
-        </Link>
-        <p className="truncate text-sm font-medium text-zinc-600">
-          {formatWeek(weekKey)}
-        </p>
-        <Link
-          href={`/planning?week=${addDays(weekKey, 7)}`}
+        </button>
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="truncate text-sm font-medium text-zinc-600">
+            {formatWeek(weekKey)}
+          </p>
+          {weekPending && (
+            <span
+              role="status"
+              aria-label="Chargement de la semaine"
+              className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-zinc-200 border-t-zinc-600"
+            />
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => goToWeek(addDays(weekKey, 7))}
           aria-label="Semaine suivante"
-          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-lg leading-none text-zinc-700 transition hover:bg-zinc-100"
+          disabled={weekPending}
+          className="rounded-lg border border-zinc-300 px-3 py-1.5 text-lg leading-none text-zinc-700 transition hover:bg-zinc-100 disabled:opacity-60"
         >
           ›
-        </Link>
+        </button>
       </div>
 
       <ul className="flex flex-col gap-3">
