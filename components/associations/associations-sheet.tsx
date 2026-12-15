@@ -216,50 +216,54 @@ function AssociationsPanel({
     >
       <div
         onClick={(event) => event.stopPropagation()}
-        className="max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-8"
+        className="flex max-h-[94dvh] flex-col rounded-t-2xl bg-white"
       >
-        <div className="mb-3 flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <h2 className="text-base font-semibold">Pièces compatibles</h2>
-            <p className="truncate text-sm text-zinc-500">
-              {piece.title}
-              {piece.color && (
-                <span className="text-zinc-400"> · {piece.color}</span>
-              )}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fermer"
-            className="shrink-0 rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="h-4 w-4"
+        <div className="shrink-0 px-4 pb-3 pt-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold">Pièces compatibles</h2>
+              <p className="truncate text-sm text-zinc-500">
+                {piece.title}
+                {piece.color && (
+                  <span className="text-zinc-400"> · {piece.color}</span>
+                )}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fermer"
+              className="shrink-0 rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
             >
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                aria-hidden="true"
+                className="h-4 w-4"
+              >
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {loading && <p className="text-sm text-zinc-500">Chargement…</p>}
+        <div className="overflow-y-auto px-4 pb-8">
+          {loading && <p className="text-sm text-zinc-500">Chargement…</p>}
 
-        {!loading && error && <p className="text-sm text-red-600">{error}</p>}
+          {!loading && error && <p className="text-sm text-red-600">{error}</p>}
 
-        {!loading && !error && options !== null && linkedIds !== null && (
-          <CompatibleList
-            piece={piece}
-            options={options}
-            linkedIds={linkedIds}
-            onToggle={onToggle}
-          />
-        )}
+          {!loading && !error && options !== null && linkedIds !== null && (
+            <CompatibleList
+              piece={piece}
+              options={options}
+              linkedIds={linkedIds}
+              onToggle={onToggle}
+            />
+          )}
+        </div>
       </div>
     </div>
   );

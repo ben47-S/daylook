@@ -13,6 +13,7 @@ import {
   WashCardButton,
   type WashLevel,
 } from "@/components/pieces/wash-badge";
+import { PiecePhotoPreview } from "@/components/pieces/piece-photo-preview";
 import { PageLoader } from "@/components/ui/page-loader";
 
 // Onglet 2 — grille des hauts et des pantalons (photo, titre, couleur,
@@ -131,38 +132,68 @@ function Section({
           const wash = washState(piece);
 
           return (
-            <li key={piece.id} className="relative">
-              <Link
-                href={`/garde-robe/${piece.id}`}
-                className="block overflow-hidden rounded-xl border border-zinc-200 bg-white transition hover:border-zinc-400"
-              >
-                <div className="aspect-square bg-zinc-100">
-                  {piece.photoPath ? (
-                    <Image
-                      src={`/api/photos/${piece.id}`}
-                      alt={piece.title}
-                      unoptimized
-                      width={400}
-                      height={400}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={1.5}
-                        className="h-10 w-10 text-zinc-300"
-                        aria-hidden="true"
-                      >
-                        <rect x="3" y="5" width="18" height="14" rx="2" />
-                        <path d="m3 15 4.5-4.5 3 3L15 9l6 6" />
-                        <circle cx="8.5" cy="9.5" r="1.25" />
-                      </svg>
-                    </div>
-                  )}
+            <li key={piece.id} className="relative overflow-hidden rounded-xl border border-zinc-200 bg-white transition hover:border-zinc-400">
+              <div className="relative">
+                <Link href={`/garde-robe/${piece.id}`} className="block">
+                  <div className="relative aspect-square overflow-hidden bg-zinc-100">
+                    {piece.photoPath ? (
+                      <>
+                        <Image
+                          src={`/api/photos/${piece.id}`}
+                          alt=""
+                          aria-hidden="true"
+                          unoptimized
+                          width={400}
+                          height={400}
+                          className="absolute inset-0 h-full w-full scale-110 object-cover blur-xl"
+                        />
+                        <Image
+                          src={`/api/photos/${piece.id}`}
+                          alt={piece.title}
+                          unoptimized
+                          width={400}
+                          height={400}
+                          className="relative h-full w-full object-contain"
+                        />
+                      </>
+                    ) : (
+                      <div className="flex h-full items-center justify-center">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={1.5}
+                          className="h-10 w-10 text-zinc-300"
+                          aria-hidden="true"
+                        >
+                          <rect x="3" y="5" width="18" height="14" rx="2" />
+                          <path d="m3 15 4.5-4.5 3 3L15 9l6 6" />
+                          <circle cx="8.5" cy="9.5" r="1.25" />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                </Link>
+
+                {/* Lavage direct, toujours disponible en haut à gauche ;
+                    le bouton d'associations reste à droite. */}
+                <WashCardButton
+                  pieceId={piece.id}
+                  level={wash.level}
+                  label={wash.label}
+                />
+
+                {/* Bouton associations : hors du <Link> pour que le clic
+                    ouvre le bottomsheet au lieu de naviguer. */}
+                <div className="absolute right-2 top-2 z-10">
+                  <AssociationsSheet piece={piece} variant="icon" />
                 </div>
+
+                {/* Aperçu photo en modal (bas gauche de l'image). */}
+                <PiecePhotoPreview piece={piece} />
+              </div>
+
+              <Link href={`/garde-robe/${piece.id}`} className="block">
                 <div className="flex flex-col gap-0.5 p-2.5">
                   <p className="truncate text-sm font-medium">{piece.title}</p>
                   <p className="truncate text-xs text-zinc-500">
@@ -175,20 +206,6 @@ function Section({
                   />
                 </div>
               </Link>
-
-              {/* Lavage direct, toujours disponible en haut à gauche ;
-                  le bouton d'associations reste à droite. */}
-              <WashCardButton
-                pieceId={piece.id}
-                level={wash.level}
-                label={wash.label}
-              />
-
-              {/* Bouton associations : hors du <Link> pour que le clic
-                  ouvre le bottomsheet au lieu de naviguer. */}
-              <div className="absolute right-2 top-2">
-                <AssociationsSheet piece={piece} variant="icon" />
-              </div>
             </li>
           );
         })}

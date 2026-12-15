@@ -132,98 +132,102 @@ export function AllAssociationsSheet() {
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-8"
+              className="flex max-h-[94dvh] flex-col rounded-t-2xl bg-white"
             >
-              <div className="mb-3 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h2 className="text-base font-semibold">Associations</h2>
-                  <p className="text-sm text-zinc-500">
-                    Toutes les combinaisons haut + pantalon.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Fermer"
-                  className="shrink-0 rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    aria-hidden="true"
-                    className="h-4 w-4"
+              <div className="shrink-0 px-4 pb-3 pt-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h2 className="text-base font-semibold">Associations</h2>
+                    <p className="text-sm text-zinc-500">
+                      Toutes les combinaisons haut + pantalon.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="Fermer"
+                    className="shrink-0 rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
                   >
-                    <path d="M6 6l12 12M18 6 6 18" />
-                  </svg>
-                </button>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                      strokeLinecap="round"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                    >
+                      <path d="M6 6l12 12M18 6 6 18" />
+                    </svg>
+                  </button>
+                </div>
               </div>
 
-              {loading && (
-                <p className="text-sm text-zinc-500">Chargement…</p>
-              )}
+              <div className="overflow-y-auto px-4 pb-8">
+                {loading && (
+                  <p className="text-sm text-zinc-500">Chargement…</p>
+                )}
 
-              {!loading && error && rows === null && (
-                <p className="text-sm text-red-600">{error}</p>
-              )}
+                {!loading && error && rows === null && (
+                  <p className="text-sm text-red-600">{error}</p>
+                )}
 
-              {!loading && rows !== null && rows.length === 0 && (
-                <p className="text-sm text-zinc-500">
-                  Aucune association pour l&apos;instant.
-                </p>
-              )}
+                {!loading && rows !== null && rows.length === 0 && (
+                  <p className="text-sm text-zinc-500">
+                    Aucune association pour l&apos;instant.
+                  </p>
+                )}
 
-              {!loading && rows !== null && rows.length > 0 && (
-                <ul className="flex flex-col gap-2">
-                  {rows.map((row) => {
-                    const key = pairKey(row.topId, row.bottomId);
-                    const isPending = pendingKey === key;
-                    return (
-                      <li
-                        key={key}
-                        className={`flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 ${
-                          isPending ? "opacity-60" : ""
-                        }`}
-                      >
-                        <PieceThumb piece={row.top} />
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium">
-                            {row.top.title}
-                            <span className="font-normal text-zinc-400">
-                              {" "}
-                              · {row.top.color}
-                            </span>
-                          </p>
-                          <p className="truncate text-sm text-zinc-500">
-                            {row.bottom.title}
-                            <span className="text-zinc-400">
-                              {" "}
-                              · {row.bottom.color}
-                            </span>
-                          </p>
-                        </div>
-                        <PieceThumb piece={row.bottom} />
-                        <button
-                          type="button"
-                          onClick={() => void revoke(row)}
-                          disabled={pendingKey !== null}
-                          aria-label={`Révoquer l'association ${row.top.title} et ${row.bottom.title}`}
-                          title="Révoquer"
-                          className="shrink-0 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                {!loading && rows !== null && rows.length > 0 && (
+                  <ul className="flex flex-col gap-2">
+                    {rows.map((row) => {
+                      const key = pairKey(row.topId, row.bottomId);
+                      const isPending = pendingKey === key;
+                      return (
+                        <li
+                          key={key}
+                          className={`flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 ${
+                            isPending ? "opacity-60" : ""
+                          }`}
                         >
-                          {isPending ? "…" : "Retirer"}
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
+                          <PieceThumb piece={row.top} />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-medium">
+                              {row.top.title}
+                              <span className="font-normal text-zinc-400">
+                                {" "}
+                                · {row.top.color}
+                              </span>
+                            </p>
+                            <p className="truncate text-sm text-zinc-500">
+                              {row.bottom.title}
+                              <span className="text-zinc-400">
+                                {" "}
+                                · {row.bottom.color}
+                              </span>
+                            </p>
+                          </div>
+                          <PieceThumb piece={row.bottom} />
+                          <button
+                            type="button"
+                            onClick={() => void revoke(row)}
+                            disabled={pendingKey !== null}
+                            aria-label={`Révoquer l'association ${row.top.title} et ${row.bottom.title}`}
+                            title="Révoquer"
+                            className="shrink-0 rounded-lg border border-red-200 px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                          >
+                            {isPending ? "…" : "Retirer"}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
 
-              {!loading && error && rows !== null && (
-                <p className="mt-2 text-sm text-red-600">{error}</p>
-              )}
+                {!loading && error && rows !== null && (
+                  <p className="mt-2 text-sm text-red-600">{error}</p>
+                )}
+              </div>
             </div>
           </div>,
           document.body,

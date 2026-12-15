@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { PushManager } from "@/components/push/push-manager";
 import { PendingPromptAlert } from "@/components/push/pending-prompt-alert";
+import { PullToRefresh } from "@/components/ui/pull-to-refresh";
 
 // Structure commune des 3 onglets : contenu + barre de navigation fixe.
 // Pas de vérification de session ici — un layout ne se re-rend pas à chaque
@@ -23,7 +24,7 @@ export default function TabsLayout({ children }: { children: ReactNode }) {
       <div className="mx-auto flex w-full max-w-none flex-1 flex-col px-3 sm:px-6 lg:max-w-5xl xl:max-w-7xl">
         <PushManager />
         <PendingPromptAlert />
-        {children}
+        <PullToRefresh>{children}</PullToRefresh>
       </div>
       <Suspense fallback={<BottomNavSkeleton />}>
         <BottomNav />
