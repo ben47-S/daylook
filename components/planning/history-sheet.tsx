@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ResizableBottomSheet } from "@/components/ui/resizable-bottom-sheet";
 
 // Historique des ports en bottomsheet (§3, §5) : bouton-icône dans
 // l'en-tête du Planning, panneau qui remonte du bas avec les derniers
@@ -112,63 +113,62 @@ function HistoryPanel({
       }}
       className="fixed inset-0 z-50 flex flex-col justify-end bg-black/50"
     >
-      <div
-        onClick={(event) => event.stopPropagation()}
-        className="max-h-[80vh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-8"
-      >
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold">Historique des ports</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Fermer"
-            className="rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              aria-hidden="true"
-              className="h-4 w-4"
+      <ResizableBottomSheet className="overflow-hidden">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-8">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="text-base font-semibold">Historique des ports</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Fermer"
+              className="rounded-full bg-zinc-100 p-2 text-zinc-600 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-zinc-400"
             >
-              <path d="M6 6l12 12M18 6 6 18" />
-            </svg>
-          </button>
-        </div>
-
-        {loading && <p className="text-sm text-zinc-500">Chargement…</p>}
-
-        {!loading && error && (
-          <p className="text-sm text-red-600">{error}</p>
-        )}
-
-        {!loading && !error && entries !== null && entries.length === 0 && (
-          <p className="text-sm text-zinc-500">
-            Aucun port enregistré pour l&apos;instant — confirme une tenue
-            sur l&apos;accueil pour l&apos;enregistrer.
-          </p>
-        )}
-
-        {!loading && !error && entries !== null && entries.length > 0 && (
-          <ul className="flex flex-col gap-2">
-            {entries.map((entry) => (
-              <li
-                key={entry.id}
-                className="flex flex-col gap-0.5 rounded-lg bg-zinc-50 px-3 py-2"
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                aria-hidden="true"
+                className="h-4 w-4"
               >
-                <p className="text-xs font-medium text-zinc-500">
-                  {formatDay(entry.dateKey)}
-                </p>
-                <p className="truncate text-sm">
-                  {pieceLabel(entry.top)} + {pieceLabel(entry.bottom)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                <path d="M6 6l12 12M18 6 6 18" />
+              </svg>
+            </button>
+          </div>
+
+          {loading && <p className="text-sm text-zinc-500">Chargement…</p>}
+
+          {!loading && error && (
+            <p className="text-sm text-red-600">{error}</p>
+          )}
+
+          {!loading && !error && entries !== null && entries.length === 0 && (
+            <p className="text-sm text-zinc-500">
+              Aucun port enregistré pour l&apos;instant — confirme une tenue
+              sur l&apos;accueil pour l&apos;enregistrer.
+            </p>
+          )}
+
+          {!loading && !error && entries !== null && entries.length > 0 && (
+            <ul className="flex flex-col gap-2">
+              {entries.map((entry) => (
+                <li
+                  key={entry.id}
+                  className="flex flex-col gap-0.5 rounded-lg bg-zinc-50 px-3 py-2"
+                >
+                  <p className="text-xs font-medium text-zinc-500">
+                    {formatDay(entry.dateKey)}
+                  </p>
+                  <p className="truncate text-sm">
+                    {pieceLabel(entry.top)} + {pieceLabel(entry.bottom)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </ResizableBottomSheet>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { ResizableBottomSheet } from "@/components/ui/resizable-bottom-sheet";
 
 // Vue globale des retouches depuis la garde-robe : liste les modifications
 // à faire sur les vêtements, avec un sélecteur À faire / Historique.
@@ -201,10 +202,13 @@ export function AlterationsSheet() {
             }}
             className="fixed inset-0 z-50 flex flex-col justify-end bg-black/50"
           >
-            <div
-              onClick={(event) => event.stopPropagation()}
-              className="max-h-[85vh] overflow-y-auto rounded-t-2xl bg-white p-4 pb-8"
+            <ResizableBottomSheet
+              className="overflow-hidden"
             >
+              <div
+                onClick={(event) => event.stopPropagation()}
+                className="min-h-0 flex-1 overflow-y-auto p-4 pb-8"
+              >
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <h2 className="text-base font-semibold">Retouches</h2>
@@ -365,6 +369,7 @@ export function AlterationsSheet() {
                 <p className="mt-2 text-sm text-red-600">{error}</p>
               )}
             </div>
+            </ResizableBottomSheet>
           </div>,
           document.body,
         )}

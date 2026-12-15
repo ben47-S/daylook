@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { ResizableBottomSheet } from "@/components/ui/resizable-bottom-sheet";
 import type { Piece } from "@/lib/prisma";
 import { CompatibleList } from "./compatible-list";
 
@@ -214,10 +215,7 @@ function AssociationsPanel({
       }}
       className="fixed inset-0 z-50 flex flex-col justify-end bg-black/50"
     >
-      <div
-        onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[94dvh] flex-col rounded-t-2xl bg-white"
-      >
+      <ResizableBottomSheet>
         <div className="shrink-0 px-4 pb-3 pt-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
@@ -250,7 +248,7 @@ function AssociationsPanel({
           </div>
         </div>
 
-        <div className="overflow-y-auto px-4 pb-8">
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
           {loading && <p className="text-sm text-zinc-500">Chargement…</p>}
 
           {!loading && error && <p className="text-sm text-red-600">{error}</p>}
@@ -264,7 +262,7 @@ function AssociationsPanel({
             />
           )}
         </div>
-      </div>
+      </ResizableBottomSheet>
     </div>
   );
 }
